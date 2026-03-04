@@ -1,0 +1,125 @@
+{
+  "name": "flutter-json-to-dart",
+  "displayName": "FlutterJsonToDart",
+  "description": "Generate Dart data classes annotated with json_serializable from JSON",
+  "version": "1.1.4",
+  "publisher": "rongshuizhou",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "flutter",
+    "dart",
+    "json",
+    "json_serializable",
+    "code generation"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "flutterJsonToDart.generate",
+        "title": "FlutterJsonToDart"
+      },
+      {
+        "command": "flutterJsonToDart.runBuild",
+        "title": "FlutterJsonToDart: Run Build Runner"
+      },
+      {
+        "command": "flutterJsonToDart.runWatch",
+        "title": "FlutterJsonToDart: Run Build Runner Watch"
+      },
+      {
+        "command": "flutterJsonToDart.runBuildFvm",
+        "title": "FlutterJsonToDart: Run Build Runner (FVM)"
+      },
+      {
+        "command": "flutterJsonToDart.runWatchFvm",
+        "title": "FlutterJsonToDart: Run Build Runner Watch (FVM)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "flutterJsonToDart.generate",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "FlutterJsonToDart",
+      "properties": {
+        "flutterJsonToDart.createToJson": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate toJson method"
+        },
+        "flutterJsonToDart.defaultValue": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add default values to fields"
+        },
+        "flutterJsonToDart.useJsonKeyName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add @JsonKey name annotation for snake_case fields"
+        },
+        "flutterJsonToDart.explicitToJson": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add explicitToJson: true to @JsonSerializable"
+        },
+        "flutterJsonToDart.fieldRename": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add fieldRename: FieldRename.none to @JsonSerializable"
+        },
+        "flutterJsonToDart.copyWith": {
+          "type": "boolean",
+          "default": false,
+          "description": "Generate copyWith method"
+        },
+        "flutterJsonToDart.runBuildRunner": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto run build_runner after generating"
+        },
+        "flutterJsonToDart.supportFvm": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use FVM for commands"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "flutterJsonToDart.runBuild",
+        "key": "alt+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "flutterJsonToDart.runWatch",
+        "key": "alt+w",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
